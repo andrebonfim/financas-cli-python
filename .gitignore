@@ -1,3 +1,3 @@
 .venv/
-setup_banco_copy.py
+other/
 *.db
