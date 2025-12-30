@@ -1,3 +1,4 @@
+from os import curdir
 import sqlite3
 
 def nova_transacao():
@@ -25,12 +26,37 @@ def nova_transacao():
 
   print(f"Sucesso! Gasto '{descricao}' de R$ {valor:.2f} registrado")
 
+def ver_extrato():
+   print("\n--- EXTRATO DE GASTOS ---")
+   conexao = sqlite3.connect("financas.db")
+   cursor = conexao.cursor()
+
+   # SELECT
+   cursor.execute("SELECT * FROM gastos")
+   gastos = cursor.fetchall()
+
+   for gasto in gastos:
+      print(f"ID: {gasto[0]} | Data: {gasto[3]} | {gasto[1]:<15} | R$ {gasto[2]:.2f}")
+
+   conexao.close()
+   input("\nPressione Enter para voltar...")
+
 # MAIN PROGRAM
 if __name__ == "__main__":
   while True:
-      nova_transacao()
+      print("\n--- MENU PRINCIPAL ---")
+      print("1. Novo Gasto")
+      print("2. Ver Extrato")
+      print("3. Sair")
 
-      continuar = input("Lançar outro gasto? (s/n): ").lower()
-      if continuar != 's':
-         print("Saindo... Até mais!")
-         break
+      opcao = input("Escolha uma opção (1-3): ")
+
+      if opcao == '1':
+          nova_transacao()
+      elif opcao == '2':
+          ver_extrato()
+      elif opcao == '3':
+          print("Até mais!")
+          break
+      else: 
+          print("Opção inválida!")
