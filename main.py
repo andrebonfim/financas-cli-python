@@ -41,21 +41,49 @@ def ver_extrato():
    conexao.close()
    input("\nPressione Enter para voltar...")
 
+def remover_gasto():
+      print("\n--- REMOVER GASTO ---")
+
+      ver_extrato()
+
+      try:
+          id_gasto = int(input("\nDigite o ID do gasto que deseja apagar: "))
+      except ValueError:
+          print("Erro: O ID precisa ser um número inteiro.")
+          return
+      conexao = sqlite3.connect("financas.db")
+      cursor = conexao.cursor()
+
+      # DELETE
+      cursor.execute("DELETE FROM gastos WHERE id = ?", (id_gasto,))
+      
+      if cursor.rowcount > 0:
+          conexao.commit()
+          print(f"Sucesso! O gasto de ID {id_gasto} foi deletado.")
+      else:
+          print(f"Aviso: Não encontrei nenhum gasto com o ID {id_gasto}.")
+
+      conexao.close()        
+
+
 # MAIN PROGRAM
 if __name__ == "__main__":
   while True:
       print("\n--- MENU PRINCIPAL ---")
       print("1. Novo Gasto")
       print("2. Ver Extrato")
-      print("3. Sair")
+      print("3. Remover Gasto")
+      print("4. Sair")
 
-      opcao = input("Escolha uma opção (1-3): ")
+      opcao = input("Escolha uma opção (1-4): ")
 
       if opcao == '1':
           nova_transacao()
       elif opcao == '2':
           ver_extrato()
       elif opcao == '3':
+          remover_gasto()
+      elif opcao == '4':
           print("Até mais!")
           break
       else: 
