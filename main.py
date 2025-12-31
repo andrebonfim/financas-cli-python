@@ -65,6 +65,39 @@ def remover_gasto():
 
       conexao.close()        
 
+def atualizar_gasto():
+    print("\n--- ATUALIZAR GASTO")
+    ver_extrato()
+
+    try:
+        id_gasto = int(input("\nDigite o ID do gasto que quer editar: "))
+    except ValueError:
+        print("Erro: ID inválido.")
+        return
+    
+    nova_descricao = input("Digite a nova descrição: ")
+    try: 
+        novo_valor = float(input("Digite o novo valor (Ex: 50.00): "))
+    except ValueError:
+        print("Erro: Valor inválido.")
+        return
+    
+    conexao = sqlite3.connect("financas.db")
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        UPDATE gastos
+        SET descricao = ?, valor = ?
+        WHERE id = ?
+    """, (nova_descricao, novo_valor, id_gasto))
+
+    if cursor.rowcount > 0:
+        conexao.commit()
+        print(f"Sucesso! Gasto atualizado para '{nova_descricao}' - R$ {novo_valor:.2f}.")
+    else:
+        print(f"Erro: ID {id_gasto} não encontrado.")
+
+    conexao.close()
 
 # MAIN PROGRAM
 if __name__ == "__main__":
@@ -73,7 +106,8 @@ if __name__ == "__main__":
       print("1. Novo Gasto")
       print("2. Ver Extrato")
       print("3. Remover Gasto")
-      print("4. Sair")
+      print("4. Atualizar Gasto")
+      print("5. Sair")
 
       opcao = input("Escolha uma opção (1-4): ")
 
@@ -84,6 +118,8 @@ if __name__ == "__main__":
       elif opcao == '3':
           remover_gasto()
       elif opcao == '4':
+          atualizar_gasto()
+      elif opcao == '5':
           print("Até mais!")
           break
       else: 
